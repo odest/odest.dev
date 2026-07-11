@@ -24,21 +24,24 @@ export function HomeClient({ isMobile = false }: { isMobile?: boolean }) {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden">
-      <Image
-        src="/images/art.webp"
-        alt="Background Art"
-        fill
-        priority
-        className="object-cover object-center"
-      />
-
-      <SplashCursor
-        maskMode
-        theme={resolvedTheme || "dark"}
-        PRESSURE_ITERATIONS={10}
-        SIM_RESOLUTION={64}
-        DYE_RESOLUTION={512}
-      />
+      {!isMobile && (
+        <>
+          <Image
+            src="/images/art.webp"
+            alt="Background Art"
+            fill
+            priority
+            className="object-cover object-center"
+          />
+          <SplashCursor
+            maskMode
+            theme={resolvedTheme || "dark"}
+            PRESSURE_ITERATIONS={10}
+            SIM_RESOLUTION={64}
+            DYE_RESOLUTION={512}
+          />
+        </>
+      )}
 
       <div className="pointer-events-none absolute top-0 left-0 z-10 flex h-2/4 w-full items-center justify-center">
         <GooeyText
@@ -51,12 +54,10 @@ export function HomeClient({ isMobile = false }: { isMobile?: boolean }) {
       </div>
 
       <div className="absolute inset-0 z-20 flex items-center justify-center">
-        {!isMobile && (
-          <SplineScene
-            scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-            className="h-full w-full bg-transparent opacity-90 transition-opacity duration-300 hover:opacity-100"
-          />
-        )}
+        <SplineScene
+          scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+          className="h-full w-full bg-transparent opacity-90 transition-opacity duration-300 hover:opacity-100"
+        />
       </div>
     </div>
   )
