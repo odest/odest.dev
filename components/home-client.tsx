@@ -19,7 +19,7 @@ const SplineScene = dynamic(
   }
 )
 
-export function HomeClient() {
+export function HomeClient({ isMobile = false }: { isMobile?: boolean }) {
   const { resolvedTheme } = useTheme()
 
   return (
@@ -51,10 +51,12 @@ export function HomeClient() {
       </div>
 
       <div className="absolute inset-0 z-20 flex items-center justify-center">
-        <SplineScene
-          scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-          className="h-full w-full bg-transparent opacity-90 transition-opacity duration-300 hover:opacity-100"
-        />
+        {!isMobile && (
+          <SplineScene
+            scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+            className="h-full w-full bg-transparent opacity-90 transition-opacity duration-300 hover:opacity-100"
+          />
+        )}
       </div>
     </div>
   )
